@@ -22,10 +22,10 @@ main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
 .back{background:none;border:0;color:#c24a08;font-weight:700;cursor:pointer;padding:8px 0}
 .score{font-size:56px;font-weight:900;color:#f26b1d;text-align:center;margin:6px 0}
 .row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #ffe3d1;font-weight:700}
-input{width:100%;padding:14px;border:2px solid #ffd9c2;border-radius:12px;font-size:16px;margin:10px 0}
+label{font-weight:700;display:block;margin-top:12px}input[type=text],input[type=tel]{width:100%;padding:14px;border:2px solid #ffd9c2;border-radius:12px;font-size:16px;margin:10px 0}
 small{color:#52606d;line-height:1.45;display:block;margin-top:12px}
 h2{font-size:22px;margin:28px 0 8px}p{line-height:1.55}
-.hidden{display:none}
+.hidden{display:none}.ok{background:#e8f8ee;border:1px solid #25d366;border-radius:12px;padding:14px;font-weight:700}.consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:14px 0}.consent input{margin-top:4px;width:20px;height:20px;flex:0 0 auto}
 </style></head><body>
 <header><div class="k">Test gratuito · 16 domande · 60 secondi</div>
 <h1>Quanto è davvero solida la tua azienda?</h1>
@@ -51,20 +51,35 @@ h2{font-size:22px;margin:28px 0 8px}p{line-height:1.55}
 <div class="score" id="score"></div><p id="band" style="text-align:center;font-weight:700"></p>
 <div id="areas"></div><p id="weak"></p>
 <input id="name" placeholder="Il tuo nome (facoltativo)">
-<a class="btn btn-wa" id="wa" href="#" target="_blank" rel="noopener">Scrivimi CHECK-UP su WhatsApp</a>
+<a class="btn btn-wa" id="wa" href="#" target="_blank" rel="noopener" onclick="track('clic-whatsapp')">Scrivimi CHECK-UP su WhatsApp</a>
 <small>Il pulsante apre WhatsApp con un messaggio già pronto, punteggio incluso. Lo invii tu, solo se vuoi. Nessuna vendita aggressiva: partiamo da un check-up gratuito di 30 minuti e ti lascio le 3 priorità.</small>
+<hr style="border:0;border-top:1px solid #ffe3d1;margin:22px 0">
+<h2 style="margin-top:0">Preferisci che ti ricontatti io?</h2>
+<p>Lascia nome e telefono: ti ricontatto per il report con le 3 priorità e il check-up gratuito. Facoltativo, senza impegno.</p>
+<form id="leadForm" name="lead-solidita" method="POST" data-netlify="true" data-netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="lead-solidita">
+<p class="hidden"><label>Non compilare: <input name="bot-field"></label></p>
+<label>Nome *<input type="text" name="nome" id="f-nome" required autocomplete="name" placeholder="Il tuo nome"></label>
+<label>Telefono / WhatsApp *<input type="tel" name="telefono" id="f-telefono" required autocomplete="tel" placeholder="Es. 333 1234567"></label>
+<label>Azienda (facoltativo)<input type="text" name="azienda" autocomplete="organization" placeholder="Nome azienda"></label>
+<input type="hidden" name="punteggio" id="f-punteggio">
+<input type="hidden" name="area-debole" id="f-area">
+<label class="consent"><input type="checkbox" name="consenso" value="si" required><span>Ho letto l'informativa privacy qui sotto e acconsento a essere ricontattato per il report e il check-up gratuito. *</span></label>
+<button class="btn btn-main" type="submit">Ricontattami per il report gratuito</button>
+<p id="formMsg" class="hidden" role="status"></p>
+</form>
 </section>
 <h2>Il metodo</h2>
 <p>1. Fai il test e vedi subito punteggio e area più debole.<br>2. Se vuoi, mi scrivi su WhatsApp: fissiamo un check-up gratuito di 30 minuti in azienda.<br>3. Ti lascio un report con le 3 priorità. Poi decidi tu, senza impegno, se proseguire con consulenza o formazione manageriale.</p>
 <h2>Chi sono</h2>
 <p>Sono Gioacchino Briguglio, ingegnere gestionale. Lavoro con OSM Palermo Ovest / Smart18 nella consulenza aziendale e nella formazione manageriale per PMI e negozi da Isola delle Femmine a Partinico. Ho già svolto 50 check-up aziendali sul territorio.</p>
-<small><b>Privacy in breve.</b> Il test gira nel tuo browser: risposte e punteggio non vengono inviati né salvati da questa pagina. Il nome è facoltativo e serve solo a comporre il messaggio WhatsApp, che invii tu se vuoi.</small>
+<small><b>Privacy in breve.</b> Il test gira nel tuo browser: risposte e punteggio non vengono inviati né salvati finché non decidi tu. Se compili il form facoltativo, invii nome, telefono, eventuale azienda, punteggio e area più debole per essere ricontattato. Se usi WhatsApp, invii tu il messaggio. Il conteggio delle visite, se attivato, è anonimo e senza cookie personali.</small>
 <details style="margin-top:14px;line-height:1.55"><summary style="font-weight:800;cursor:pointer">Informativa privacy</summary>
 <p><b>Titolare del trattamento:</b> Gioacchino Briguglio, consulenza aziendale e formazione manageriale, OSM Palermo Ovest / Smart18, zona Isola delle Femmine–Partinico (PA). Contatto: tramite il pulsante WhatsApp in questa pagina.</p>
-<p><b>Quali dati:</b> questa pagina non raccoglie, non invia e non salva le tue risposte al test né il punteggio. Se decidi di scrivermi su WhatsApp, tratterò i dati che mi fornisci volontariamente (nome se lo indichi, numero di telefono, punteggio e area più debole inclusi nel messaggio, e quanto mi racconterai della tua azienda).</p>
-<p><b>Finalità:</b> ricontattarti per fissare e svolgere il check-up aziendale gratuito e, solo se lo chiederai, per proporti un percorso di consulenza o formazione manageriale. Nessuna cessione a terzi per finalità di marketing, nessuna vendita aggressiva.</p>
-<p><b>Base e conservazione:</b> il trattamento avviene su tua richiesta, quando sei tu a scrivermi. Conservo i dati per il tempo necessario a gestire il contatto e l'eventuale rapporto professionale, poi li elimino se non servono più o se me lo chiedi.</p>
-<p><b>I tuoi diritti:</b> puoi chiedermi in qualsiasi momento accesso, correzione o cancellazione dei tuoi dati, scrivendomi su WhatsApp. WhatsApp è un servizio di Meta e applica le proprie condizioni e informative.</p>
+<p><b>Quali dati:</b> questa pagina non invia le tue risposte al test. Se compili il form facoltativo, i dati che inserisci (nome, telefono/WhatsApp, azienda se la indichi, punteggio e area più debole) vengono trasmessi e conservati tramite Netlify Forms, il servizio che ospita questa pagina, e sono visibili solo a me nel pannello Netlify. Se decidi di scrivermi su WhatsApp, tratterò i dati che mi fornisci volontariamente nel messaggio. Se è attivo il conteggio anonimo delle visite, vengono registrati solo numeri aggregati (visite, test iniziati/completati, clic su WhatsApp) senza cookie personali e senza identificare chi visita la pagina.</p>
+<p><b>Finalità:</b> ricontattarti per inviarti il report con le 3 priorità, fissare e svolgere il check-up aziendale gratuito e, solo se lo chiederai, proporti un percorso di consulenza o formazione manageriale. Nessuna cessione a terzi per finalità di marketing, nessuna vendita aggressiva.</p>
+<p><b>Base e conservazione:</b> il trattamento avviene con il tuo consenso, quando compili il form o sei tu a scrivermi su WhatsApp. Conservo i dati per il tempo necessario a gestire il contatto e l'eventuale rapporto professionale e comunque non oltre 24 mesi dall'ultimo contatto se non nasce un rapporto, poi li elimino; puoi chiedere la cancellazione in qualsiasi momento.</p>
+<p><b>I tuoi diritti:</b> puoi chiedermi in qualsiasi momento accesso, correzione o cancellazione dei tuoi dati, scrivendomi su WhatsApp. Netlify e WhatsApp (Meta) trattano i dati come fornitori del servizio secondo le proprie informative.</p>
 </details>
 </main>
 <script>
@@ -76,7 +91,8 @@ const Q=[
 [3,"Hai un sistema di selezione efficace?"],[3,"Riesci ad attrarre candidati di qualità?"],[3,"Il turnover è sotto controllo?"],[3,"Le persone migliori rimangono in azienda?"]];
 let i=0,answ=[];
 function show(id){["start","quiz","result"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id))}
-function start(){i=0;answ=[];show("quiz");render()}
+function track(ev){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:ev,event:true})}catch(e){}}
+function start(){i=0;answ=[];show("quiz");render();track('test-iniziato')}
 function render(){document.getElementById("area").textContent=A[Q[i][0]];document.getElementById("question").textContent=Q[i][1];
 document.getElementById("count").textContent="Domanda "+(i+1)+" di 16";document.getElementById("prog").style.width=(i/16*100)+"%";}
 function ans(v){answ[i]=v;if(i<15){i++;render()}else finish()}
@@ -86,10 +102,28 @@ const per=A.map((_,a)=>Q.reduce((s,q,j)=>s+(q[0]===a?answ[j]:0),0));
 document.getElementById("score").textContent=tot+" / 32";
 document.getElementById("band").textContent=tot<=10?"Azienda fortemente dipendente dal titolare: il rischio è latente, ma si può mettere ordine.":tot<=20?"Discrete basi, con aree critiche che ti costano tempo ed energia ogni settimana.":tot<=28?"Buone basi e struttura in crescita: mancano pochi passaggi per il livello successivo.":"Organizzazione avanzata: sei sulla strada giusta, complimenti.";
 document.getElementById("areas").innerHTML=A.map((a,j)=>'<div class="row"><span>'+a+'</span><span>'+per[j]+' / 8</span></div>').join("");
-const w=per.indexOf(Math.min(...per));
+const w=per.indexOf(Math.min(...per));track('test-completato');document.getElementById('f-punteggio').value=tot+'/32';document.getElementById('f-area').value=A[w];
 document.getElementById("weak").innerHTML="<b>Area da guardare per prima:</b> "+A[w]+". È lì che un check-up gratuito può darti le 3 priorità più utili.";
 const upd=()=>{const n=document.getElementById("name").value.trim();
 const msg="Ciao Gioacchino, "+(n?"sono "+n+". ":"")+"Ho fatto il test di solidità aziendale: punteggio "+tot+"/32, area più debole "+A[w]+". Vorrei il check-up gratuito.";
 document.getElementById("wa").href="https://wa.me/393273891195?text="+encodeURIComponent(msg);};
 document.getElementById("name").addEventListener("input",upd);upd();}
-</script></body></html>
+
+document.getElementById("leadForm").addEventListener("submit",function(e){e.preventDefault();
+const f=e.target,msg=document.getElementById("formMsg"),btn=f.querySelector("button[type=submit]");
+btn.disabled=true;btn.textContent="Invio in corso...";
+fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(f)).toString()})
+.then(r=>{if(!r.ok)throw new Error(r.status);track('form-inviato');
+msg.className="ok";msg.textContent="Ricevuto, grazie! Ti ricontatto io per il report con le 3 priorità e il check-up gratuito.";
+f.querySelectorAll("input,button").forEach(x=>x.disabled=true);})
+.catch(()=>{btn.disabled=false;btn.textContent="Ricontattami per il report gratuito";
+msg.className="";msg.style.color="#c24a08";msg.style.fontWeight="700";
+msg.textContent="Invio non riuscito. Riprova, oppure scrivimi su WhatsApp con il pulsante qui sopra.";});});
+</script>
+<!-- CONTEGGIO ANONIMO (GoatCounter, gratuito, senza cookie):
+ 1) Crea account su goatcounter.com e scegli un codice sito (es. solidita-gioacchino).
+ 2) Sostituisci IL-TUO-CODICE qui sotto e togli i commenti attorno allo script.
+ Finché resta commentato, nessun conteggio viene inviato.
+<script data-goatcounter="https://IL-TUO-CODICE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+-->
+</body></html>
