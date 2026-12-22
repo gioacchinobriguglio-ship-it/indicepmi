@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Consulente aziendale Palermo Ovest | Test e check-up gratuito PMI</title>
+<meta name="description" content="Consulenza aziendale per PMI e negozi a Palermo Ovest. Test gratuito di 16 domande e check-up in azienda di 30 minuti: organizzazione, KPI, magazzino, turni.">
+<meta name="robots" content="index,follow"><link rel="canonical" href="https://soliditaziendale.netlify.app/">
+<meta property="og:title" content="Quanto è solida la tua azienda? Test gratuito"><meta property="og:description" content="16 domande per capire dove si inceppa la tua PMI. Risultato subito."><meta property="og:type" content="website"><meta property="og:url" content="https://soliditaziendale.netlify.app/"><meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Gioacchino Briguglio — Consulente aziendale Palermo Ovest","description":"Consulenza aziendale PMI, organizzazione, controllo di gestione, KPI, magazzino, turni, formazione manageriale.","telephone":"+393273891195","areaServed":["Isola delle Femmine","Capaci","Carini","Cinisi","Terrasini","Partinico","Palermo"],"url":"https://soliditaziendale.netlify.app/"}</script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff7f0;color:#102a43;line-height:1.5}
+header{background:#b84607;color:#fff;padding:26px 16px;text-align:center}
+h1{font-size:28px;line-height:1.15;margin:0 auto 10px;max-width:600px}header p{margin:0 auto;max-width:540px}
+main{max-width:640px;margin:0 auto;padding:18px 16px 48px}
+.card{background:#fff;border:1px solid #ffd9c2;border-radius:16px;padding:20px;scroll-margin-top:12px}
+.hidden{display:none!important}
+.bar{height:8px;background:#ffe3d1;border-radius:9px;overflow:hidden;margin:8px 0 14px}.bar i{display:block;height:100%;background:#f26b1d;width:0;transition:width .25s}
+.q{font-size:21px;font-weight:800;line-height:1.3;min-height:56px;margin:8px 0}
+.opt,.btn,input:not([type=checkbox]),select{width:100%;border-radius:12px;padding:15px;font:inherit;font-size:17px}
+.opt,input,select{border:2px solid #ffd9c2;background:#fff;color:inherit}
+.opt{display:block;margin:10px 0 0;font-weight:700;text-align:left;cursor:pointer}.opt:active{border-color:#f26b1d;background:#fff3ea}
+.btn{display:block;border:0;font-weight:800;text-align:center;text-decoration:none;cursor:pointer;margin-top:12px}
+.main{background:#102a43;color:#fff}.wa{background:#25d366;color:#06351a}
+:focus-visible{outline:3px solid #102a43;outline-offset:2px}
+.link{background:none;border:0;padding:12px 0 0;color:#b84607;font:inherit;font-weight:700;cursor:pointer}
+a{color:#b84607}a.btn.wa{color:#06351a}
+.score{font-size:52px;font-weight:900;color:#b84607;text-align:center;margin:0}
+.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ffe3d1;font-weight:700}
+.tip{background:#fff3ea;border-radius:12px;padding:14px;margin:16px 0}
+label{display:block;font-weight:700;margin-top:12px}
+.consent{display:flex;gap:10px;font-weight:400}.consent input{width:20px;height:20px;flex:none}
+small{display:block;color:#52606d;margin-top:12px}h2{font-size:22px;margin:28px 0 8px}
+</style></head><body>
+<header><h1>Se in azienda tutto passa ancora da te, scopri dove si inceppa</h1>
+<p>Test gratuito per titolari di PMI e negozi a Palermo Ovest: 16 domande, circa 2 minuti, risultato subito senza lasciare dati.</p></header>
+<main>
+<section class="card" id="quiz">
+<div id="count" style="font-weight:700"></div><div class="bar"><i id="prog"></i></div>
+<div class="q" id="question" aria-live="polite"></div>
+<button class="opt" onclick="ans(0)">No, non ancora</button>
+<button class="opt" onclick="ans(1)">In parte</button>
+<button class="opt" onclick="ans(2)">Sì, con continuità</button>
+<button class="link hidden" id="back" onclick="back()">← Domanda precedente</button>
+<small>Preferisci parlarne subito? <a href="https://wa.me/393273891195?text=Ciao%20Gioacchino%2C%20vorrei%20informazioni%20sul%20check-up%20gratuito." target="_blank" rel="noopener" onclick="track('clic-whatsapp-diretto')">Scrivimi su WhatsApp</a></small>
+</section>
+
+<section class="card hidden" id="result">
+<p style="text-align:center;margin:0;font-weight:700">Il tuo indice di solidità</p>
+<p class="score" id="score"></p><p id="band" style="text-align:center;font-weight:700"></p>
+<div id="areas"></div><div class="tip" id="weak"></div>
+<h2 style="margin-top:0">Richiedi il check-up gratuito</h2>
+<p>30 minuti nella tua azienda, poi ti lascio un report con le 3 priorità. Nessun obbligo di continuare.</p>
+<form id="leadForm" name="lead-solidita" method="POST" data-netlify="true" data-netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="lead-solidita">
+<p class="hidden"><label>Non compilare: <input name="bot-field"></label></p>
+<label>Nome<input type="text" name="nome" id="f-nome" required autocomplete="name"></label>
+<label>Telefono o WhatsApp<input type="tel" name="telefono" required autocomplete="tel" inputmode="tel" pattern="[+0-9 ().\/\-]{8,20}" title="Scrivi un numero di telefono, ad esempio 333 1234567"></label>
+<label>Azienda (facoltativo)<input type="text" name="azienda" autocomplete="organization"></label>
+<label>Quando preferisci essere chiamato?<select name="orario"><option>Quando vuoi</option><option>Mattina</option><option>Pausa pranzo</option><option>Pomeriggio</option></select></label>
+<input type="hidden" name="punteggio" id="f-punteggio"><input type="hidden" name="area-debole" id="f-area"><input type="hidden" name="dettaglio" id="f-dettaglio"><input type="hidden" name="origine" id="f-origine">
+<label class="consent"><input type="checkbox" name="consenso" value="si" required><span>Ho letto l'<a href="#privacy" onclick="document.getElementById('privacy').open=true">informativa privacy</a> e acconsento a essere ricontattato.</span></label>
+<button class="btn main" type="submit">Richiedi il check-up gratuito</button>
+</form>
+<p id="formMsg" role="status" style="font-weight:700"></p>
+<a class="btn wa" id="wa" target="_blank" rel="noopener" onclick="track('clic-whatsapp')">Oppure scrivimi su WhatsApp</a>
+<small>Il messaggio è già pronto con il tuo punteggio: lo invii solo se vuoi.</small>
+<button class="link" onclick="start()">Rifai il test</button>
+</section>
+
+<h2>Come funziona</h2>
+<ol><li>Fai il test e vedi punteggio e area più debole.</li><li>Mi lasci il numero o mi scrivi, e fissiamo il check-up.</li><li>Dopo l'incontro ricevi il report con le 3 priorità. Poi decidi tu.</li></ol>
+<h2>Chi sono</h2>
+<p>Sono Gioacchino Briguglio, ingegnere gestionale. Lavoro con OSM Palermo Ovest / Smart18 nella consulenza aziendale e nella formazione manageriale. Ho già svolto 50 check-up aziendali sul territorio.</p>
+<h2>Cosa guardiamo</h2>
+<p>Controllo di gestione e KPI, organizzazione e delega, gestione del magazzino, pianificazione dei turni, gestione del personale e formazione manageriale.</p>
+<h2>Domande frequenti</h2>
+<p><b>Il check-up è davvero gratuito?</b> Sì: 30 minuti e un report con 3 priorità.<br><b>Per chi è?</b> Titolari di PMI e negozi con squadre, turni o magazzino.<br><b>Dove?</b> Isola delle Femmine, Capaci, Carini, Cinisi, Terrasini, Partinico e Palermo.</p>
+<details id="privacy"><summary style="font-weight:800;cursor:pointer">Informativa privacy</summary>
+<p><b>Titolare del trattamento:</b> Gioacchino Briguglio, consulenza aziendale e formazione manageriale, OSM Palermo Ovest / Smart18, zona Isola delle Femmine–Partinico (PA). Contatto: WhatsApp +39 327 389 1195.</p>
+<p><b>Dati:</b> il test gira nel tuo browser. Se invii il modulo, vengono trasmessi nome, telefono, eventuale azienda, orario preferito, punteggio totale e per area, area più debole e l'eventuale canale da cui sei arrivato. Sono raccolti tramite Netlify Forms. Se scrivi su WhatsApp, tratto i dati presenti nel tuo messaggio. L'eventuale conteggio delle visite è aggregato e senza cookie.</p>
+<p><b>Finalità:</b> ricontattarti, fissare e svolgere il check-up, inviarti il report e, solo se lo chiederai, proporti un percorso di consulenza o formazione. Nessuna cessione a terzi per marketing.</p>
+<p><b>Base e conservazione:</b> il tuo consenso. Se non nasce un rapporto professionale, elimino i dati entro 24 mesi dall'ultimo contatto.</p>
+<p><b>Diritti:</b> puoi chiedere in ogni momento accesso, correzione o cancellazione, o revocare il consenso, scrivendomi su WhatsApp. Puoi anche presentare reclamo al Garante per la protezione dei dati personali. Netlify e WhatsApp (Meta) trattano i dati secondo le proprie informative, anche fuori dall'Unione Europea.</p>
+</details>
+</main>
+<script>
+const A=["Leadership e delega","Organizzazione","Commerciale","Persone"];
+const T=["Scegli una decisione che oggi passa sempre da te e affidala a un responsabile, con un limite chiaro.","Scrivi in una pagina il processo che ti interrompe più spesso e condividilo con chi lo svolge.","Scegli tre numeri di vendita e controllali ogni settimana, lo stesso giorno.","Chiedi alle persone migliori cosa le farebbe restare e cosa rende difficile il loro lavoro."];
+const Q=["I responsabili prendono decisioni in autonomia?","Le responsabilità sono chiaramente definite?","Gli obiettivi aziendali sono conosciuti dal team?","Le persone vengono valutate sui risultati?","I processi principali sono documentati?","Le riunioni producono decisioni concrete?","I problemi vengono risolti rapidamente?","L'azienda può funzionare senza di te per almeno due settimane?","I numeri commerciali chiave sono monitorati regolarmente?","Le attività commerciali sono pianificate?","Esiste una previsione attendibile delle vendite?","Chi vende viene formato e affiancato?","Hai un sistema di selezione efficace?","Riesci ad attrarre candidati di qualità?","Il turnover è sotto controllo?","Le persone migliori rimangono in azienda?"];
+const $=id=>document.getElementById(id);
+let i=0,answ=[],locked=false,msgBase="";
+function track(ev){try{window.goatcounter.count({path:ev,event:true})}catch(e){}}
+function show(id){["quiz","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id));$(id).scrollIntoView()}
+function render(){$("question").textContent=Q[i];$("count").textContent=A[Math.floor(i/4)]+": domanda "+(i+1)+" di 16";$("prog").style.width=(i/16*100)+"%";$("back").classList.toggle("hidden",i===0)}
+function start(){i=0;answ=[];render();show("quiz")}
+function ans(v){if(locked)return;locked=true;setTimeout(()=>locked=false,250);if(i===0)track('test-iniziato');answ[i]=v;if(i<15){i++;render()}else finish()}
+function back(){if(i>0){i--;render()}}
+function finish(){const tot=answ.reduce((a,b)=>a+b,0),per=A.map((_,a)=>answ.slice(a*4,a*4+4).reduce((s,v)=>s+v,0)),w=per.indexOf(Math.min(...per));
+$("score").textContent=tot+" / 32";
+$("band").textContent=tot<=10?"L'azienda dipende molto da te. Si può mettere ordine, un passo alla volta.":tot<=20?"Ci sono basi discrete, ma alcune aree ti costano tempo ogni settimana.":tot<=28?"Buone basi: mancano pochi passaggi per il livello successivo.":"Organizzazione avanzata, complimenti.";
+$("areas").innerHTML=A.map((a,j)=>'<div class="row"><span>'+a+'</span><span>'+per[j]+' / 8</span></div>').join("");
+$("weak").innerHTML=tot===32?"<b>Hai il massimo in tutte le aree.</b> Il check-up può servire a verificarlo dall'esterno.":"<b>Da guardare per prima: "+A[w]+".</b><br>Un primo passo: "+T[w];
+$("f-punteggio").value=tot+"/32";$("f-area").value=A[w];$("f-dettaglio").value=A.map((a,j)=>a+" "+per[j]+"/8").join(", ");
+msgBase="Ho fatto il test di solidità aziendale: punteggio "+tot+"/32, area più debole "+A[w]+". Vorrei il check-up gratuito.";
+upd();show("result");track('test-completato')}
+function upd(){const n=$("f-nome").value.trim();$("wa").href="https://wa.me/393273891195?text="+encodeURIComponent("Ciao Gioacchino, "+(n?"sono "+n+". ":"")+msgBase)}
+$("f-nome").addEventListener("input",upd);
+$("f-origine").value=new URLSearchParams(location.search).get("da")||"";
+$("leadForm").addEventListener("submit",e=>{e.preventDefault();const f=e.target,btn=f.querySelector("button"),msg=$("formMsg");
+btn.disabled=true;btn.textContent="Invio in corso...";msg.textContent="";
+fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(f)).toString()})
+.then(r=>{if(!r.ok)throw 0;track('form-inviato');f.classList.add("hidden");msg.textContent="Richiesta ricevuta. Ti chiamo io per fissare il check-up."})
+.catch(()=>{btn.disabled=false;btn.textContent="Richiedi il check-up gratuito";msg.textContent="Invio non riuscito. Riprova o scrivimi su WhatsApp con il pulsante qui sotto."})});
+render();
+</script>
+<script data-goatcounter="https://gioacchino.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
